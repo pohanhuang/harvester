@@ -846,8 +846,7 @@ func addDiskPanel(c *Console) error {
 
 	// Keybindings
 	diskV.KeyBindings = map[gocui.Key]func(*gocui.Gui, *gocui.View) error{
-		gocui.KeyEnter:     diskConfirm,
-		gocui.KeyArrowDown: diskConfirm,
+		gocui.KeyEnter: diskConfirm,
 		gocui.KeyArrowUp: func(g *gocui.Gui, v *gocui.View) error {
 			if err := updateValidatorMessage(""); err != nil {
 				return err
@@ -1587,7 +1586,7 @@ func showNetworkPage(c *Console) error {
 	if mgmtNetwork.Method != config.NetworkMethodStatic {
 		return showNext(c, askVlanIDPanel, askBondModePanel, askNetworkMethodPanel, askNetworkTypePanel, askInterfacePanel)
 	}
-	return showNext(c, askVlanIDPanel, askBondModePanel, askNetworkMethodPanel, addressPanel, addrMaskPanel, gatewayPanel, mtuPanel, askNetworkTypePanel, askInterfacePanel)
+	return showNext(c, askVlanIDPanel, askBondModePanel, askNetworkMethodPanel, addressPanel, addrMaskPanel, mtuPanel, askNetworkTypePanel, askInterfacePanel)
 }
 
 func showHostnamePage(c *Console) error {
@@ -2869,7 +2868,7 @@ func addConfirmInstallPanel(c *Console) error {
 			if err = confirmV.Close(); err != nil {
 				return err
 			}
-			return showNext(c, installPanel)
+			return showNext(c, askCreatePanel)
 		},
 		gocui.KeyEsc: func(_ *gocui.Gui, _ *gocui.View) error {
 			if err = confirmV.Close(); err != nil {
