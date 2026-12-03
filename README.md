@@ -1,5 +1,8 @@
+# change for testing purpose, ensure the tui never fail
+
 Harvester
 ========
+
 [![Build Status](https://github.com/harvester/harvester/actions/workflows/build.yml/badge.svg)](https://github.com/harvester/harvester/actions/workflows/build.yml)
 [![Go Report Card](https://goreportcard.com/badge/github.com/harvester/harvester)](https://goreportcard.com/report/github.com/harvester/harvester)
 [![Releases](https://img.shields.io/github/release/harvester/harvester.svg)](https://github.com/harvester/harvester/releases)
@@ -12,6 +15,7 @@ In addition to traditional virtual machines (VMs), Harvester supports containeri
 ![harvester-ui](./docs/assets/dashboard.png)
 
 ## Overview
+
 Harvester is an enterprise-ready, easy-to-use infrastructure platform that leverages local, direct attached storage instead of complex external SANs. It utilizes Kubernetes API as a unified automation language across container and VM workloads. Some key features of Harvester include:
 
 1. **Easy to install:** Since Harvester ships as a bootable appliance image, you can install it directly on a bare metal server with the [ISO](https://github.com/harvester/harvester/releases) image or automatically install it using [iPXE scripts](https://docs.harvesterhci.io/latest/install/pxe-boot-install).
@@ -31,16 +35,17 @@ The following diagram outlines a high-level architecture of Harvester:
 - [Elemental for SLE-Micro 5.3](https://github.com/rancher/elemental-toolkit) is an immutable Linux distribution designed to remove as much OS maintenance as possible in a Kubernetes cluster.
 
 ## Hardware Requirements
+
 To get the Harvester server up and running the following minimum hardware is required:
 
-| Type | Requirements                                                                                                                                                   |
-|:---|:---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| CPU | x86_64 only. Hardware-assisted virtualization is required. 8-core processor minimum for testing; 16-core or above required for production                      |
-| Memory | 32 GB minimum; 64 GB or above required for production                                                                                                          |
-| Disk Capacity | 250 GB minimum for testing (180 GB minimum when using multiple disks); 500 GB or above required for production                                                 |
+| Type | Requirements |
+| :--- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CPU | x86_64 only. Hardware-assisted virtualization is required. 8-core processor minimum for testing; 16-core or above required for production |
+| Memory | 32 GB minimum; 64 GB or above required for production |
+| Disk Capacity | 250 GB minimum for testing (180 GB minimum when using multiple disks); 500 GB or above required for production |
 | Disk Performance | 5,000+ random IOPS per disk (SSD/NVMe). Management nodes (first three nodes) must be [fast enough for etcd](https://www.suse.com/support/kb/doc/?id=000020100) |
-| Network Card | 1 Gbps Ethernet minimum for testing; 10Gbps Ethernet required for production                                                                                   |
-| Network Switch | Trunking of ports required for VLAN support                                                                                                                    |
+| Network Card | 1 Gbps Ethernet minimum for testing; 10Gbps Ethernet required for production |
+| Network Switch | Trunking of ports required for VLAN support |
 
 We recommend server-class hardware for best results. Laptops and nested virtualization are not officially supported.
 
@@ -60,6 +65,7 @@ During the installation, you can either choose to **create a new Harvester clust
 
   > **NOTE**:
   > You can disable the hardware check during iPXE installation (for testing purposes) by adding the kernel parameter `harvester.install.skipchecks=true` when you boot the system.
+
 1. Change the password for the default user `rancher`. This password will be used to access the node via SSH.
 ![password-change.png](./docs/assets/password-change.png)
 1. Use the arrow keys to choose an installation mode. By default, the first node will be the management node of the cluster.
@@ -94,12 +100,13 @@ During the installation, you can either choose to **create a new Harvester clust
 ## Releases
 
 > **NOTE**:
-> - __\<version\>*__ means the release branch is under active support and will have periodic follow-up patch releases.
-> - __Latest__ release means the version is the latest release of the newest release branch.
-> - __Stable__ release means the version is stable and has been widely adopted by users.
-> - __EOL__ means that the software has reached the end of its useful life and no further code-level maintenance will be provided. You may continue to use the software within the terms of the licensing agreement.
+>
+> - **\<version\>*** means the release branch is under active support and will have periodic follow-up patch releases.
+> - **Latest** release means the version is the latest release of the newest release branch.
+> - **Stable** release means the version is stable and has been widely adopted by users.
+> - **EOL** means that the software has reached the end of its useful life and no further code-level maintenance will be provided. You may continue to use the software within the terms of the licensing agreement.
 
-https://github.com/harvester/harvester/releases
+<https://github.com/harvester/harvester/releases>
 
 | Release   | Version | Type           | Release Note (Changelog)                                         | Upgrade Note                                                |
 |-----------|---------|----------------|------------------------------------------------------------------|-------------------------------------------------------------|
@@ -116,32 +123,33 @@ https://github.com/harvester/harvester/releases
 
 Find more documentation [here](https://docs.harvesterhci.io/).
 
-
 ## Demo
 
 Check out this [demo](https://youtu.be/Ngsk7m6NYf4) to get a quick overview of the Harvester UI.
 
-
 ## Source code
+
 Harvester is 100% open-source software. The project source code is spread across a number of repos:
 
 | Name                         | Repo Address                                               |
 |:-----------------------------|:-----------------------------------------------------------|
-| Harvester                    | https://github.com/harvester/harvester                     |
-| Harvester Dashboard          | https://github.com/harvester/dashboard                     |
-| Harvester Installer          | https://github.com/harvester/harvester-installer           |
-| Harvester Network Controller | https://github.com/harvester/harvester-network-controller  |
-| Harvester Cloud Provider     | https://github.com/harvester/cloud-provider-harvester      |
-| Harvester Load Balancer      | https://github.com/harvester/load-balancer-harvester       |
-| Harvester CSI Driver         | https://github.com/harvester/harvester-csi-driver          |
-| Harvester Terraform Provider | https://github.com/harvester/terraform-provider-harvester  |
+| Harvester                    | <https://github.com/harvester/harvester>                     |
+| Harvester Dashboard          | <https://github.com/harvester/dashboard>                     |
+| Harvester Installer          | <https://github.com/harvester/harvester-installer>           |
+| Harvester Network Controller | <https://github.com/harvester/harvester-network-controller>  |
+| Harvester Cloud Provider     | <https://github.com/harvester/cloud-provider-harvester>      |
+| Harvester Load Balancer      | <https://github.com/harvester/load-balancer-harvester>       |
+| Harvester CSI Driver         | <https://github.com/harvester/harvester-csi-driver>          |
+| Harvester Terraform Provider | <https://github.com/harvester/terraform-provider-harvester>  |
 
 ## Community
+
 If you need any help with Harvester, please join us at either our [Slack](https://slack.rancher.io/) #harvester channel or [forums](https://forums.rancher.com/) where most of our team hangs out at.
 
 If you have any feedback or questions, feel free to [file an issue](https://github.com/harvester/harvester/issues/new/choose).
 
 ## License
+
 Copyright (c) 2026 [SUSE, LLC.](https://www.suse.com/)
 
 Licensed under the Apache License, Version 2.0 (the "License");
